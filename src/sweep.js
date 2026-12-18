@@ -24,8 +24,13 @@
  *    "Run sweep Chi NL"  → Netherlands only
  *    "Run sweep Chi PL"  → Poland only
  *    "Run sweep Chi EU"  → Brussels / Luxembourg / EU-remote only
- *  First run: use { firstPass: true } (past month) and check every geoId
- *  marked "⚠ verify" by reading the location box on the results page.
+ *  FIRST RUN 18 Dec 2026 (past month, from Jurrien's LinkedIn): 24 roles saved.
+ *  Job searches work well; the NL and Brussels/Luxembourg markets are rich.
+ *  Post searches were weak (mostly old or off-topic posts) — they work better
+ *  from an account whose network is in ESG. The remote filter (f_WT) is also
+ *  dropped by the new search, so "EU · remote" returns on-site roles too.
+ *  Polish-language ads (e.g. Cushman & Wakefield) usually need Polish: skip.
+ *  All geoIds verified.
  *
  *  LINKEDIN'S NEW JOB SEARCH (Dec 2026) — learned on Jurrien's sweep:
  *    - /jobs/search/ now redirects to /jobs/search-results/ ("AI search"). It
@@ -111,8 +116,9 @@ export const SWEEP = {
       group: 'nl',
       geoId: '102890719',
       queries: { roles: EN.roles, reporting: EN.reporting, dutch: NL },
-      // Amsterdam by name works (40 km radius covers Utrecht); the country-wide search covers the rest
-      cities: [{ name: 'Amsterdam', location: 'Amsterdam, North Holland, Netherlands' }],
+      // Amsterdam Area geoId (location=<name> is ignored by the new search and falls back to
+      // the account's own location, e.g. Warsaw — found 18 Dec 2026). Country-wide covers the rest.
+      cities: [{ name: 'Amsterdam Area', geoId: '90010383', queries: ['roles', 'reporting'] }],
       countryWide: true,
       postSearches: ['ESG specialist gezocht', 'CSRD consultant gezocht', 'duurzaamheidsadviseur gezocht', 'freelance ESG consultant'],
     },
@@ -131,11 +137,11 @@ export const SWEEP = {
     EU: {
       group: 'eu',
       // Companies that work with or for the EU: Brussels + Luxembourg, and remote roles across the EU
-      geoId: '91000000', // ⚠ verify: "European Union" region
+      geoId: '91000000', // "European Union" region (verified 18 Dec 2026)
       queries: { roles: EN.roles, reporting: EN.reporting },
       cities: [
         { name: 'Brussels', geoId: '90009604', queries: ['roles', 'reporting'] },
-        { name: 'Luxembourg', geoId: '104042105', verify: true, queries: ['roles'] }, // ⚠ verify: country of Luxembourg
+        { name: 'Luxembourg', geoId: '104042105', queries: ['roles'] }, // country (verified 18 Dec 2026)
       ],
       remoteOnly: true, // the region-wide search is remote roles only
       postSearches: ['hiring CSRD consultant', 'looking for ESG reporting consultant freelance'],
@@ -179,7 +185,7 @@ export function sweepSearches({ firstPass = false, groups = ['nl', 'pl', 'eu'] }
       }
     }
     if (c.countryWide || c.remoteOnly) {
-      const flag = c.geoId === '91000000' ? ' · ⚠ verify geoId' : ''
+      const flag = ''
       for (const [qName, q] of Object.entries(c.queries)) {
         if (c.remoteOnly) out.push({ label: `${area} · ${qName} · remote${flag}`, url: `${J}${enc(q)}&geoId=${c.geoId}&f_WT=2&f_TPR=${tpr}` })
         else out.push({ label: `${area} · ${qName} · country-wide`, url: `${J}${enc(q)}&geoId=${c.geoId}&f_TPR=${tpr}` })
