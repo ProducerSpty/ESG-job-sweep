@@ -47,7 +47,7 @@
  *     unless the post says otherwise), sourceUrl = post URL if exposed,
  *     otherwise the posts-search URL, notes = who posted + one-line summary.
  *     Ignore posts older than ~6 weeks.
- *  3. SAVE: open https://chis-job-sweep.vercel.app in Chrome and call
+ *  3. SAVE: open https://esg-job-sweep.vercel.app in Chrome and call
  *       await window.jobsweep.importSweep([{ role, company, type, location,
  *         sector, priority, sourceUrl, notes }, ...])
  *     It de-duplicates (LinkedIn job id, URL, company+role), sets isNew, and
@@ -93,7 +93,7 @@ const PL =
 
 export const SWEEP = {
   trigger: 'Run sweep Chi',
-  appUrl: 'https://chis-job-sweep.vercel.app',
+  appUrl: 'https://esg-job-sweep.vercel.app',
   profile: 'ESG Consultant / ESG Specialist / ESG Manager — ESG reporting (CSRD/ESRS) and audit readiness',
   keywords: {
     english: [
