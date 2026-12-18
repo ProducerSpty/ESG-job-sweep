@@ -3,9 +3,9 @@ import { createClient } from '@supabase/supabase-js'
 // Values can be overridden with Vercel / .env variables.
 // The publishable (anon) key is designed to be public, but see README about RLS.
 const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || 'https://hwbzthxnodnorjdnribt.supabase.co'
+  import.meta.env.VITE_SUPABASE_URL || 'https://aadvsbffgoueejrvuguy.supabase.co'
 const SUPABASE_ANON_KEY =
-  import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_uqYxo5YJqNn49C6WABH1gA_yp3IulM7'
+  import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_VsegCx8K8fsmowRKbziMOQ_pZHzWvSY'
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 

@@ -5,8 +5,11 @@ create table if not exists crm_data (
   updated_at timestamptz not null default now()
 );
 
+-- New projects don't expose new tables to the API automatically: grant it here.
+grant select, insert, update, delete on table crm_data to anon, authenticated;
+
 -- No auth yet: allow the anon key to read/write this one table.
--- WARNING: anyone who has your site URL + anon key can read and edit this data.
+-- WARNING: anyone who has the site URL + anon key can read and edit this data.
 alter table crm_data enable row level security;
 drop policy if exists "anon full access" on crm_data;
 create policy "anon full access" on crm_data
